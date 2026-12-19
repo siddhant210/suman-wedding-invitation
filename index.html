@@ -135,6 +135,10 @@ h2.title{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:38
 .wreath-big .mix{font-size:46px}.wreath-big>*:not(svg){position:relative}
 .wreath-big small{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--plum);margin:0 0 4px}
 
+.parents{position:relative;margin-top:22px}
+.parents .pname{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--brown)}
+.parents p{font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--plum);margin-top:2px}
+.parents .pamp{font-family:var(--script);font-size:26px;color:var(--gold);margin:10px 0 4px}
 /* ============ COUNTDOWN ============ */
 #countdown{background:linear-gradient(180deg,var(--blush),var(--pink))}
 .count{display:flex;justify-content:center;gap:10px;margin-top:28px}
@@ -402,6 +406,13 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <p class="blessing it reveal d2" data-hi="शुभ विवाह समारोह में<br/>आप सपरिवार सादर आमंत्रित हैं">we joyfully request the honour of your presence<br/>at the wedding celebrations of</p>
   <div class="wreath-big reveal d2"><svg viewBox="-100 -100 200 200"><use href="#wreath"/></svg>
     <span class="mix" data-hi="सुमन">Suman</span><small data-hi="संग">with</small><span class="mix" data-hi="गौरव">Gaurav</span></div>
+  <div class="parents reveal d3">
+    <div class="pname" data-hi="सुमन">Suman</div>
+    <p data-hi="सुपुत्री श्री प्रमोद टेलर<br/>एवं श्रीमती डिम्पल टेलर">Daughter of Shri Pramod Tailor<br/>&amp; Smt. Dimple Tailor</p>
+    <div class="pamp" data-hi="संग">with</div>
+    <div class="pname" data-hi="गौरव">Gaurav</div>
+    <p data-hi="सुपुत्र श्री मुकेश वर्मा<br/>एवं श्रीमती कविता वर्मा">Son of Shri Mukesh Verma<br/>&amp; Smt. Kavita Verma</p>
+  </div>
   <div class="reveal d3"><script>document.write(FLOURISH)</script></div>
   <p class="caps reveal d3" data-hi="गुरुवार 18 — शनिवार 20 फ़रवरी 2027">Thursday 18 — Saturday 20 February 2027</p>
 </section>
