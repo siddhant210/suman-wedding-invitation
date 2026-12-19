@@ -142,19 +142,25 @@ h2.title{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:38
 .arch-photo{margin:10px auto 0;width:78%;aspect-ratio:3/4;border-radius:50% 50% 10px 10px/32% 32% 10px 10px;overflow:hidden;
   box-shadow:0 0 0 5px #fffafb,0 0 0 6px var(--wine),0 0 0 10px #fffafb,0 0 0 11px var(--gold-l),0 18px 40px rgba(90,42,61,.25)}
 .arch-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.pcard{position:relative;background:#fffafb;padding:30px 26px;margin-top:46px;box-shadow:0 14px 34px rgba(90,42,61,.12);text-align:left}
+.pcard{position:relative;background:#fffafb;padding:28px 20px;margin-top:46px;box-shadow:0 14px 34px rgba(90,42,61,.12);text-align:left}
 .pcard::before{content:"";position:absolute;inset:9px;border:1px solid rgba(184,148,90,.55);pointer-events:none}
-.pcard.bride{margin-right:24px}.pcard.groom{margin-left:24px;text-align:right;margin-top:14px}
-.pcard .corner{position:absolute;width:120px;pointer-events:none}
+.pcard.bride{margin-right:8px}.pcard.groom{margin-left:8px;text-align:right;margin-top:14px}
+.pcard .corner{position:absolute;width:120px;pointer-events:none;z-index:3}
+.prow{position:relative;display:flex;align-items:center;gap:16px;flex-direction:row-reverse}
+.pcard.groom .prow{flex-direction:row}
+.ptext{flex:1;min-width:0}
+.pphoto{flex:0 0 38%;aspect-ratio:3/4;border-radius:50% 50% 8px 8px/30% 30% 8px 8px;overflow:hidden;
+  box-shadow:0 0 0 3px #fffafb,0 0 0 4px var(--wine),0 0 0 7px #fffafb,0 0 0 8px var(--gold-l),0 10px 22px rgba(90,42,61,.22)}
+.pphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .pcard.bride .corner{right:-26px;top:-46px}
 .pcard.groom .corner{left:-26px;bottom:-30px;transform:scaleX(-1)}
 .pcard .lbl{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
-.pcard .big{font-family:var(--serif);font-style:italic;font-weight:600;font-size:68px;line-height:1.05;color:var(--wine);margin-top:6px}
-.pcard .full{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--brown);margin-top:6px}
-.pcard p{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:var(--plum);margin-top:6px}
+.pcard .big{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(40px,12vw,56px);line-height:1.05;color:var(--wine);margin-top:4px}
+.pcard .full{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.2;color:var(--brown);margin-top:6px}
+.pcard p{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.45;color:var(--plum);margin-top:6px}
 .amp-big{font-family:var(--script);font-size:64px;color:var(--gold);line-height:1;margin-top:18px}
 body.hi .amp-big{font-size:40px;margin-top:22px}
-body.hi .pcard .big{font-family:var(--cal);font-style:normal;font-weight:400;font-size:56px}
+body.hi .pcard .big{font-family:var(--cal);font-style:normal;font-weight:400;font-size:clamp(36px,11vw,48px)}
 body.hi .pcard p{font-style:normal}
 body.hi #couple .bg-title{font-style:normal;font-weight:600}
 body.hi .polaroid figcaption{font-size:22px;bottom:10px}
@@ -441,18 +447,28 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <figure class="arch-photo reveal d2"><img src="photos/couple-1.jpg" alt="Suman and Gaurav" loading="lazy" /></figure>
   <div class="pcard bride reveal">
     <svg class="corner" viewBox="-70 -70 140 110" aria-hidden="true"><use href="#pad" transform="translate(-20 30) scale(.8)"/><use href="#pad" transform="translate(30 34) scale(-.7 .7)"/><use href="#bud" transform="translate(-42 8) scale(.8)"/><use href="#lotus" transform="translate(20 26) scale(.6)"/><use href="#lotus" transform="translate(-6 30) scale(.85)"/></svg>
-    <div class="lbl" data-hi="वधू">The Bride</div>
-    <div class="big" data-hi="सुमन">Suman</div>
-    <div class="full" data-hi="सुमन प्रमोद टेलर">Suman Pramod Tailor</div>
-    <p data-hi="सुपुत्री श्री प्रमोद टेलर<br/>एवं श्रीमती डिम्पल टेलर">Daughter of Shri Pramod Tailor<br/>&amp; Smt. Dimple Tailor</p>
+    <div class="prow">
+      <figure class="pphoto"><img src="photos/suman.jpg" alt="Suman" loading="lazy" /></figure>
+      <div class="ptext">
+      <div class="lbl" data-hi="वधू">The Bride</div>
+      <div class="big" data-hi="सुमन">Suman</div>
+      <div class="full" data-hi="सुमन प्रमोद टेलर">Suman Pramod Tailor</div>
+      <p data-hi="सुपुत्री श्री प्रमोद टेलर<br/>एवं श्रीमती डिम्पल टेलर">Daughter of<br/>Shri Pramod Tailor<br/>&amp; Smt. Dimple Tailor</p>
+      </div>
+    </div>
   </div>
   <div class="amp-big reveal" data-hi="संग">&amp;</div>
   <div class="pcard groom reveal">
     <svg class="corner" viewBox="-70 -70 140 110" aria-hidden="true"><use href="#pad" transform="translate(-20 30) scale(.8)"/><use href="#pad" transform="translate(30 34) scale(-.7 .7)"/><use href="#bud" transform="translate(-42 8) scale(.8)"/><use href="#lotus" transform="translate(20 26) scale(.6)"/><use href="#lotus" transform="translate(-6 30) scale(.85)"/></svg>
-    <div class="lbl" data-hi="वर">The Groom</div>
-    <div class="big" data-hi="गौरव">Gaurav</div>
-    <div class="full" data-hi="गौरव मुकेश टाक">Gaurav Mukesh Tak</div>
-    <p data-hi="सुपुत्र श्री मुकेश वर्मा<br/>एवं श्रीमती कविता वर्मा">Son of Shri Mukesh Verma<br/>&amp; Smt. Kavita Verma</p>
+    <div class="prow">
+      <figure class="pphoto"><img src="photos/gaurav.jpg" alt="Gaurav" loading="lazy" /></figure>
+      <div class="ptext">
+      <div class="lbl" data-hi="वर">The Groom</div>
+      <div class="big" data-hi="गौरव">Gaurav</div>
+      <div class="full" data-hi="गौरव मुकेश टाक">Gaurav Mukesh Tak</div>
+      <p data-hi="सुपुत्र श्री मुकेश वर्मा<br/>एवं श्रीमती कविता वर्मा">Son of<br/>Shri Mukesh Verma<br/>&amp; Smt. Kavita Verma</p>
+      </div>
+    </div>
   </div>
   <figure class="polaroid reveal"><img src="photos/couple-2.jpg" alt="Suman and Gaurav" loading="lazy" /><figcaption data-hi="सदा के लिए साथ">Together, forever</figcaption></figure>
 </section>
