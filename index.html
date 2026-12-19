@@ -111,8 +111,7 @@ h2.title{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:38
 #home .palace-bg{opacity:.5}
 .hero-text{position:relative;z-index:2;padding:90px 20px 0}
 .hero-date{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--plum);letter-spacing:.5px}
-.hero-names{margin:26px 0 0;font-size:84px;text-align:left;display:inline-block}
-.hero-names .mix:nth-child(2){padding-left:.55em}
+.hero-names{margin:22px 0 0;font-size:72px;text-align:center}
 .hero-amp{font-family:var(--script);font-size:30px;color:var(--gold);display:block;margin:4px 0}
 .hero-art{margin-top:auto;position:relative;height:250px}
 .hero-art .chh{position:absolute;left:-6px;bottom:28px;width:150px}
@@ -245,7 +244,7 @@ footer{background:#e9dce3;color:var(--wine);text-align:center;padding:20px;font-
 #intro .lang{position:absolute;top:calc(env(safe-area-inset-top) + 18px);right:18px}
 body.hi .caps,body.hi .tap-hint,body.hi .btn-open,body.hi .btn-small,body.hi .gate-hint,body.hi .ev .attire,body.hi .ev .actions a,body.hi .count small,body.hi .scroll-cue,body.hi .inner-card .when{letter-spacing:0!important}
 body.hi{--serif:'Tiro Devanagari Hindi','Cormorant Garamond',serif;--sans:'Hind','Jost',system-ui,sans-serif;--script:'Yatra One','Great Vibes',cursive}
-body.hi .mix{font-family:'Cormorant Garamond','Tiro Devanagari Hindi',serif}
+body.hi .mix{font-family:var(--cal);font-weight:400;line-height:1.15}
 body.hi .kicker{font-size:22px}
 body.hi h2.title{font-size:34px;line-height:1.25}
 body.hi .blessing,body.hi .desc,body.hi .letter p{line-height:1.7}
@@ -357,7 +356,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
       <script>document.write(PALACE("34%")+GANESH_CAL("sm"))</script>
       <p class="blessing-sm" data-hi="पूज्य बड़ों के आशीर्वाद से<br/>शुभ विवाह समारोह में<br/>आप सादर आमंत्रित हैं">With the blessings of our elders<br/>we request the honour of your presence<br/>at the wedding celebrations of</p>
       <div class="wreath-box"><svg viewBox="-100 -100 200 200"><use href="#wreath"/></svg>
-        <span class="mix"><span class="dv">सु</span>man</span><small data-hi="संग">with</small><span class="mix"><span class="dv">गौ</span>rav</span></div>
+        <span class="mix" data-hi="सुमन">Suman</span><small data-hi="संग">with</small><span class="mix" data-hi="गौरव">Gaurav</span></div>
       <div class="when" data-hi="18 · 19 · 20 फ़रवरी 2027">18 · 19 · 20 FEBRUARY 2027</div>
       <script>document.write(LOTUS_ROW)</script>
       <button class="btn-open" id="openBtn" data-hi="निमंत्रण खोलें">Open Invitation</button>
@@ -414,8 +413,9 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
     <div class="hero-date reveal d1" data-hi="शनिवार, 20 फ़रवरी 2027">Saturday, 20<sup>th</sup> February 2027</div>
     <div class="reveal d1"><script>document.write(FLOURISH)</script></div>
     <div class="hero-names">
-      <span class="mix reveal d2"><span class="dv">सु</span>man</span>
-      <span class="mix reveal d3"><span class="dv">गौ</span>rav</span>
+      <span class="mix reveal d2" data-hi="सुमन">Suman</span>
+      <span class="hero-amp reveal d2" data-hi="संग">weds</span>
+      <span class="mix reveal d3" data-hi="गौरव">Gaurav</span>
     </div>
   </div>
   <div class="hero-art">
@@ -539,9 +539,9 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <h2 class="title reveal d1" data-hi="धन्यवाद">Thank you</h2>
   <p class="sub reveal d1" data-hi="आपके साथ यह शुभ दिन मनाने की हमें बेसब्री से प्रतीक्षा है।">We can't wait to celebrate this day with you.</p>
   <script>document.write(FLOURISH)</script>
-  <span class="mix" style="font-size:52px"><span class="dv">सु</span>man</span>
+  <span class="mix" style="font-size:52px" data-hi="सुमन">Suman</span>
   <span class="hero-amp" data-hi="संग">weds</span>
-  <span class="mix" style="font-size:52px"><span class="dv">गौ</span>rav</span>
+  <span class="mix" style="font-size:52px" data-hi="गौरव">Gaurav</span>
   <p class="caps" style="margin-top:26px" data-hi="यह निमंत्रण साझा करें">Share this invitation</p>
   <div class="share">
     <button id="shCopy" data-hi="🔗 लिंक कॉपी करें">🔗 Copy link</button>
