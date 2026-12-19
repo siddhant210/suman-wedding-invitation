@@ -188,33 +188,8 @@ h2.title{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:38
 .ev .actions a.solid{background:var(--wine);color:#fff3f0;border-color:var(--wine)}
 .ev .lotus-row{margin:22px -22px 0;width:calc(100% + 44px)}
 
-/* ============ RSVP ============ */
-#rsvp{background:linear-gradient(180deg,var(--blush),var(--pink))}
-.rsvp-card{background:#fffafb;border:1px solid rgba(123,30,58,.4);border-radius:120px 120px 10px 10px;padding:56px 22px 28px;text-align:left;
-  box-shadow:inset 0 0 0 6px #fffafb,inset 0 0 0 7px rgba(184,148,90,.45),0 16px 40px rgba(90,42,61,.1)}
-.rsvp-card .head{text-align:center;margin-bottom:22px}
-label.f{display:block;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
-input.f,textarea.f{width:100%;border:none;border-bottom:1px solid rgba(123,30,58,.35);background:transparent;padding:8px 2px;font-family:var(--serif);font-size:18px;color:var(--plum);outline:none;border-radius:0}
-textarea.f{border:1px solid rgba(123,30,58,.35);border-radius:8px;min-height:80px;padding:10px;resize:vertical}
-input.f:focus,textarea.f:focus{border-color:var(--wine)}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.choice{border:1px solid rgba(123,30,58,.3);border-radius:12px;padding:12px 4px;text-align:center;cursor:pointer;transition:all .3s;background:#fff}
-.choice .e{font-size:22px;display:block}
-.choice b{display:block;font-family:var(--serif);font-size:15px;color:var(--wine);margin-top:4px;line-height:1.1}
-.choice small{font-size:10px;color:var(--muted)}
-.choice.on{background:var(--wine);border-color:var(--wine);transform:translateY(-3px);box-shadow:0 8px 18px rgba(123,30,58,.25)}
-.choice.on b{color:#fff1ee}.choice.on small{color:#f0cfd8}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid rgba(123,30,58,.35);border-radius:30px;padding:7px 14px;font-family:var(--serif);font-size:16px;cursor:pointer;color:var(--wine);background:#fff;user-select:none}
-.chip.on{background:#e6a3b8;color:#fff;border-color:#e6a3b8}
-.stepper{display:flex;align-items:center;gap:14px}
-.stepper button{width:34px;height:34px;border-radius:50%;border:1px solid var(--wine);background:#fff;color:var(--wine);font-size:18px;cursor:pointer}
-.stepper span{font-family:var(--serif);font-size:24px;color:var(--wine);min-width:24px;text-align:center}
-.btn-main{display:block;width:100%;margin-top:26px;border:none;cursor:pointer;padding:16px;border-radius:40px;color:#fff3f0;font-family:var(--sans);font-size:12px;letter-spacing:3px;text-transform:uppercase;
-  background:linear-gradient(135deg,#9a2c4c,var(--wine-d));box-shadow:0 10px 24px rgba(123,30,58,.3)}
-
 /* ============ HASHTAG / THANKS ============ */
-#hashtag{background:linear-gradient(180deg,var(--pink),var(--blush))}
+#hashtag{background:linear-gradient(180deg,var(--blush),var(--pink),var(--blush))}
 .hashtag{font-family:var(--serif);font-weight:700;font-size:33px;color:var(--wine);margin:10px 0 8px;word-break:break-word}
 .btn-small{display:inline-flex;gap:8px;align-items:center;margin-top:14px;border:none;cursor:pointer;padding:11px 20px;border-radius:30px;color:#fff3f0;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
   background:linear-gradient(135deg,#9a2c4c,var(--wine-d))}
@@ -376,7 +351,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <nav>
     <div class="nav-names">Suman &amp; Gaurav</div>
     <a href="#home">Home</a><a href="#invite">Invitation</a><a href="#countdown">Countdown</a><a href="#story">Our Note</a>
-    <a href="#events">Celebrations</a><a href="#rsvp">RSVP</a><a href="#hashtag">Hashtag</a>
+    <a href="#events">Celebrations</a><a href="#hashtag">Hashtag</a>
   </nav>
 </div>
 
@@ -467,36 +442,6 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <div id="eventList"></div>
 </section>
 
-<!-- ================= RSVP ================= -->
-<section id="rsvp">
-  <form class="rsvp-card reveal" id="rsvpForm" autocomplete="on">
-    <div class="head">
-      <span class="kicker">kindly reply</span>
-      <h2 class="title" style="font-size:36px">Will you join us?</h2>
-      <p class="sub">Please let us know by 25 January 2027</p>
-    </div>
-    <label class="f" for="rName">Your name *</label>
-    <input class="f" id="rName" name="name" placeholder="Full name" required />
-    <label class="f">Will you attend? *</label>
-    <div class="choices">
-      <div class="choice on" data-v="Joyfully accepts"><span class="e">🪷</span><b>Joyfully accepts</b><small>I'll be there</small></div>
-      <div class="choice" data-v="Might attend"><span class="e">🙂</span><b>Might attend</b><small>Not sure yet</small></div>
-      <div class="choice" data-v="Regretfully declines"><span class="e">🙏</span><b>Regretfully declines</b><small>Can't make it</small></div>
-    </div>
-    <div id="attendExtra">
-      <label class="f">Which celebrations?</label>
-      <div class="chips" id="evChips"></div>
-      <label class="f">Number of guests</label>
-      <div class="stepper"><button type="button" id="gMinus">−</button><span id="gCount">1</span><button type="button" id="gPlus">+</button></div>
-    </div>
-    <label class="f" for="rPhone">Phone</label>
-    <input class="f" id="rPhone" name="phone" type="tel" placeholder="Contact number" />
-    <label class="f" for="rMsg">Message for the couple (optional)</label>
-    <textarea class="f" id="rMsg" name="message" placeholder="Send your wishes…"></textarea>
-    <button class="btn-main" type="submit">Send RSVP</button>
-  </form>
-</section>
-
 <!-- ================= HASHTAG ================= -->
 <section id="hashtag">
   <div class="reveal"><div class="monogram" style="font-size:80px">S<i>G</i></div></div>
@@ -536,9 +481,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 /* =======================================================
    EDIT YOUR DETAILS HERE
    - mapLink: Google Maps link for each event
-   - RSVP_WHATSAPP: number (with country code, no +) that receives RSVPs, e.g. "919876543210"
    ======================================================= */
-const RSVP_WHATSAPP = "";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=";
 const EVENTS = [
   { id:"engagement", name:"Carnival & Engagement", start:"2027-02-18T09:00", end:"2027-02-18T15:00",
@@ -638,23 +581,6 @@ $("#eventList").innerHTML=EVENTS.map(ev=>{
     ${LOTUS_ROW}
   </article>`}).join("");
 
-/* ---------- RSVP ---------- */
-let attend="Joyfully accepts",guests=1;const chosen=new Set(EVENTS.map(e=>e.name));
-document.querySelectorAll(".choice").forEach(c=>c.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("on"));c.classList.add("on");attend=c.dataset.v;
-  $("#attendExtra").style.display=attend==="Regretfully declines"?"none":"block"});
-$("#evChips").innerHTML=EVENTS.map(e=>`<span class="chip on" data-n="${e.name}">${e.name}</span>`).join("");
-$("#evChips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");c.classList.contains("on")?chosen.add(c.dataset.n):chosen.delete(c.dataset.n)});
-$("#gMinus").onclick=()=>{guests=Math.max(1,guests-1);$("#gCount").textContent=guests};$("#gPlus").onclick=()=>{guests=Math.min(20,guests+1);$("#gCount").textContent=guests};
-$("#rsvpForm").addEventListener("submit",e=>{
-  e.preventDefault();const name=$("#rName").value.trim();if(!name){toast("Please enter your name");return}
-  let msg=`🪷 RSVP · Suman weds Gaurav 🪷\n\nName: ${name}\nResponse: ${attend}`;
-  if(attend!=="Regretfully declines")msg+=`\nGuests: ${guests}\nAttending: ${[...chosen].join(", ")||"—"}`;
-  if($("#rPhone").value.trim())msg+=`\nPhone: ${$("#rPhone").value.trim()}`;
-  if($("#rMsg").value.trim())msg+=`\n\nMessage: ${$("#rMsg").value.trim()}`;
-  window.open(`https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
-  toast(attend==="Regretfully declines"?"Thank you, you'll be missed 🙏":"Thank you! We can't wait to see you 🪷");burst();
-});
-
 /* ---------- hashtag & share ---------- */
 $("#copyTag").onclick=()=>copy("#SumanWedsGaurav","Hashtag copied ✨");
 const shareText="You're invited to the wedding of Suman & Gaurav · 18–20 February 2027 🪷";
@@ -668,7 +594,6 @@ function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devic
 const COLORS=["#f4b9cc","#e88fae","#f7d3de","#d9668c","#fbe3ea"];
 function newPetal(top){return{x:Math.random()*innerWidth,y:top?-20:Math.random()*innerHeight,r:5+Math.random()*6,vy:.4+Math.random()*.8,vx:-.3+Math.random()*.6,a:Math.random()*6,va:-.025+Math.random()*.05,sw:Math.random()*6,c:COLORS[Math.random()*COLORS.length|0]}}
 function startPetals(){if(petalsOn)return;petalsOn=true;petals=Array.from({length:18},()=>newPetal(false));requestAnimationFrame(draw)}
-function burst(){for(let i=0;i<40;i++)petals.push(Object.assign(newPetal(true),{y:-Math.random()*200,vy:1.5+Math.random()*1.5,once:true}))}
 function draw(t){cx.clearRect(0,0,innerWidth,innerHeight);
   petals.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(t/900+p.sw)*.4;p.a+=p.va;
     cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=.85;cx.beginPath();
