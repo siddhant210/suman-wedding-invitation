@@ -135,10 +135,33 @@ h2.title{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:38
 .wreath-big .mix{font-size:46px}.wreath-big>*:not(svg){position:relative}
 .wreath-big small{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--plum);margin:0 0 4px}
 
-.parents{position:relative;margin-top:22px}
-.parents .pname{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--brown)}
-.parents p{font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--plum);margin-top:2px}
-.parents .pamp{font-family:var(--script);font-size:26px;color:var(--gold);margin:10px 0 4px}
+/* ============ BRIDE & GROOM ============ */
+#couple{background:linear-gradient(180deg,var(--blush),#f3e3e6 50%,var(--blush));padding-left:22px;padding-right:22px}
+#couple .joy{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+#couple .bg-title{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,9vw,42px);white-space:nowrap;color:var(--wine);line-height:1.1;margin-top:8px}
+.arch-photo{margin:10px auto 0;width:78%;aspect-ratio:3/4;border-radius:50% 50% 10px 10px/32% 32% 10px 10px;overflow:hidden;
+  box-shadow:0 0 0 5px #fffafb,0 0 0 6px var(--wine),0 0 0 10px #fffafb,0 0 0 11px var(--gold-l),0 18px 40px rgba(90,42,61,.25)}
+.arch-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.pcard{position:relative;background:#fffafb;padding:30px 26px;margin-top:46px;box-shadow:0 14px 34px rgba(90,42,61,.12);text-align:left}
+.pcard::before{content:"";position:absolute;inset:9px;border:1px solid rgba(184,148,90,.55);pointer-events:none}
+.pcard.bride{margin-right:24px}.pcard.groom{margin-left:24px;text-align:right;margin-top:14px}
+.pcard .corner{position:absolute;width:120px;pointer-events:none}
+.pcard.bride .corner{right:-26px;top:-46px}
+.pcard.groom .corner{left:-26px;bottom:-30px;transform:scaleX(-1)}
+.pcard .lbl{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.pcard .big{font-family:var(--serif);font-style:italic;font-weight:600;font-size:68px;line-height:1.05;color:var(--wine);margin-top:6px}
+.pcard .full{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--brown);margin-top:6px}
+.pcard p{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:var(--plum);margin-top:6px}
+.amp-big{font-family:var(--script);font-size:64px;color:var(--gold);line-height:1;margin-top:18px}
+body.hi .amp-big{font-size:40px;margin-top:22px}
+body.hi .pcard .big{font-family:var(--cal);font-style:normal;font-weight:400;font-size:56px}
+body.hi .pcard p{font-style:normal}
+body.hi #couple .bg-title{font-style:normal;font-weight:600}
+body.hi .polaroid figcaption{font-size:22px;bottom:10px}
+body.hi #couple .joy,body.hi .pcard .lbl{letter-spacing:0;font-size:14px}
+.polaroid{margin:46px auto 0;width:88%;background:#fff;padding:10px 10px 46px;transform:rotate(-2.5deg);box-shadow:0 16px 36px rgba(90,42,61,.2);position:relative}
+.polaroid img{display:block;width:100%;height:auto}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;font-family:var(--script);font-size:28px;color:var(--wine)}
 /* ============ COUNTDOWN ============ */
 #countdown{background:linear-gradient(180deg,var(--blush),var(--pink))}
 .count{display:flex;justify-content:center;gap:10px;margin-top:28px}
@@ -369,7 +392,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <div class="shade"></div>
   <nav>
     <div class="nav-names" data-hi="सुमन एवं गौरव">Suman &amp; Gaurav</div>
-    <a href="#home" data-hi="मुख्य पृष्ठ">Home</a><a href="#invite" data-hi="निमंत्रण">Invitation</a><a href="#countdown" data-hi="उलटी गिनती">Countdown</a><a href="#story" data-hi="हमारा संदेश">Our Note</a>
+    <a href="#home" data-hi="मुख्य पृष्ठ">Home</a><a href="#invite" data-hi="निमंत्रण">Invitation</a><a href="#couple" data-hi="वर-वधू">Bride &amp; Groom</a><a href="#countdown" data-hi="उलटी गिनती">Countdown</a><a href="#story" data-hi="हमारा संदेश">Our Note</a>
     <a href="#events" data-hi="समारोह">Celebrations</a><a href="#hashtag" data-hi="हैशटैग">Hashtag</a>
   </nav>
 </div>
@@ -406,15 +429,32 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <p class="blessing it reveal d2" data-hi="शुभ विवाह समारोह में<br/>आप सपरिवार सादर आमंत्रित हैं">we joyfully request the honour of your presence<br/>at the wedding celebrations of</p>
   <div class="wreath-big reveal d2"><svg viewBox="-100 -100 200 200"><use href="#wreath"/></svg>
     <span class="mix" data-hi="सुमन">Suman</span><small data-hi="संग">with</small><span class="mix" data-hi="गौरव">Gaurav</span></div>
-  <div class="parents reveal d3">
-    <div class="pname" data-hi="सुमन">Suman</div>
-    <p data-hi="सुपुत्री श्री प्रमोद टेलर<br/>एवं श्रीमती डिम्पल टेलर">Daughter of Shri Pramod Tailor<br/>&amp; Smt. Dimple Tailor</p>
-    <div class="pamp" data-hi="संग">with</div>
-    <div class="pname" data-hi="गौरव">Gaurav</div>
-    <p data-hi="सुपुत्र श्री मुकेश वर्मा<br/>एवं श्रीमती कविता वर्मा">Son of Shri Mukesh Verma<br/>&amp; Smt. Kavita Verma</p>
-  </div>
   <div class="reveal d3"><script>document.write(FLOURISH)</script></div>
   <p class="caps reveal d3" data-hi="गुरुवार 18 — शनिवार 20 फ़रवरी 2027">Thursday 18 — Saturday 20 February 2027</p>
+</section>
+
+<!-- ================= BRIDE & GROOM ================= -->
+<section id="couple">
+  <p class="joy reveal" data-hi="अपार हर्ष एवं प्रसन्नता के साथ">With great joy and happiness</p>
+  <h2 class="bg-title reveal d1" data-hi="वधू एवं वर">The bride &amp; the groom</h2>
+  <div class="reveal d1"><script>document.write(FLOURISH)</script></div>
+  <figure class="arch-photo reveal d2"><img src="photos/couple-1.jpg" alt="Suman and Gaurav" loading="lazy" /></figure>
+  <div class="pcard bride reveal">
+    <svg class="corner" viewBox="-70 -70 140 110" aria-hidden="true"><use href="#pad" transform="translate(-20 30) scale(.8)"/><use href="#pad" transform="translate(30 34) scale(-.7 .7)"/><use href="#bud" transform="translate(-42 8) scale(.8)"/><use href="#lotus" transform="translate(20 26) scale(.6)"/><use href="#lotus" transform="translate(-6 30) scale(.85)"/></svg>
+    <div class="lbl" data-hi="वधू">The Bride</div>
+    <div class="big" data-hi="सुमन">Suman</div>
+    <div class="full" data-hi="सुमन प्रमोद टेलर">Suman Pramod Tailor</div>
+    <p data-hi="सुपुत्री श्री प्रमोद टेलर<br/>एवं श्रीमती डिम्पल टेलर">Daughter of Shri Pramod Tailor<br/>&amp; Smt. Dimple Tailor</p>
+  </div>
+  <div class="amp-big reveal" data-hi="संग">&amp;</div>
+  <div class="pcard groom reveal">
+    <svg class="corner" viewBox="-70 -70 140 110" aria-hidden="true"><use href="#pad" transform="translate(-20 30) scale(.8)"/><use href="#pad" transform="translate(30 34) scale(-.7 .7)"/><use href="#bud" transform="translate(-42 8) scale(.8)"/><use href="#lotus" transform="translate(20 26) scale(.6)"/><use href="#lotus" transform="translate(-6 30) scale(.85)"/></svg>
+    <div class="lbl" data-hi="वर">The Groom</div>
+    <div class="big" data-hi="गौरव">Gaurav</div>
+    <div class="full" data-hi="गौरव मुकेश टाक">Gaurav Mukesh Tak</div>
+    <p data-hi="सुपुत्र श्री मुकेश वर्मा<br/>एवं श्रीमती कविता वर्मा">Son of Shri Mukesh Verma<br/>&amp; Smt. Kavita Verma</p>
+  </div>
+  <figure class="polaroid reveal"><img src="photos/couple-2.jpg" alt="Suman and Gaurav" loading="lazy" /><figcaption data-hi="सदा के लिए साथ">Together, forever</figcaption></figure>
 </section>
 
 <!-- ================= COUNTDOWN ================= -->
