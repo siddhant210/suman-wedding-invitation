@@ -211,6 +211,8 @@ footer{background:#e9dce3;color:var(--wine);text-align:center;padding:20px;font-
 .top-right{display:flex;gap:8px;pointer-events:none}
 #intro .lang{position:absolute;top:calc(env(safe-area-inset-top) + 18px);right:18px}
 body.hi .caps,body.hi .tap-hint,body.hi .btn-open,body.hi .btn-small,body.hi .gate-hint,body.hi .ev .attire,body.hi .ev .actions a,body.hi .count small,body.hi .scroll-cue,body.hi .inner-card .when{letter-spacing:0!important}
+body.hi{--serif:'Tiro Devanagari Hindi','Cormorant Garamond',serif;--sans:'Hind','Jost',system-ui,sans-serif;--script:'Yatra One','Great Vibes',cursive}
+body.hi .mix{font-family:'Cormorant Garamond','Tiro Devanagari Hindi',serif}
 body.hi .kicker{font-size:22px}
 body.hi h2.title{font-size:34px;line-height:1.25}
 body.hi .blessing,body.hi .desc,body.hi .letter p{line-height:1.7}
@@ -320,7 +322,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <div class="book" id="book" role="button" aria-label="Open the invitation">
     <div class="inner-card">
       <script>document.write(PALACE("34%")+GANESH_CAL("sm"))</script>
-      <p class="blessing-sm" data-hi="बड़ों के आशीर्वाद से<br/>हम आपको सादर आमंत्रित करते हैं<br/>शुभ विवाह समारोह में">With the blessings of our elders<br/>we request the honour of your presence<br/>at the wedding celebrations of</p>
+      <p class="blessing-sm" data-hi="पूज्य बड़ों के आशीर्वाद से<br/>शुभ विवाह समारोह में<br/>आप सादर आमंत्रित हैं">With the blessings of our elders<br/>we request the honour of your presence<br/>at the wedding celebrations of</p>
       <div class="wreath-box"><svg viewBox="-100 -100 200 200"><use href="#wreath"/></svg>
         <span class="mix"><span class="dv">सु</span>man</span><small data-hi="संग">with</small><span class="mix"><span class="dv">गौ</span>rav</span></div>
       <div class="when" data-hi="18 · 19 · 20 फ़रवरी 2027">18 · 19 · 20 FEBRUARY 2027</div>
@@ -362,7 +364,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 <div class="drawer" id="drawer">
   <div class="shade"></div>
   <nav>
-    <div class="nav-names" data-hi="सुमन &amp; गौरव">Suman &amp; Gaurav</div>
+    <div class="nav-names" data-hi="सुमन एवं गौरव">Suman &amp; Gaurav</div>
     <a href="#home" data-hi="मुख्य पृष्ठ">Home</a><a href="#invite" data-hi="निमंत्रण">Invitation</a><a href="#countdown" data-hi="उलटी गिनती">Countdown</a><a href="#story" data-hi="हमारा संदेश">Our Note</a>
     <a href="#events" data-hi="समारोह">Celebrations</a><a href="#hashtag" data-hi="हैशटैग">Hashtag</a>
   </nav>
@@ -396,8 +398,8 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <script>document.write(PALACE("40px"))</script>
   <div class="reveal" style="position:relative"><div class="monogram">S<i>G</i></div></div>
   <div class="reveal d1" style="margin-top:16px"><script>document.write(GANESH_CAL())</script></div>
-  <p class="blessing reveal d1" data-hi="श्री गणेश जी एवं<br/>हमारे पूज्य बड़ों के आशीर्वाद से">With the blessings of Lord Ganesha<br/>and our beloved elders</p>
-  <p class="blessing it reveal d2" data-hi="आपको सपरिवार सादर आमंत्रित करते हैं<br/>शुभ विवाह समारोह में">we joyfully request the honour of your presence<br/>at the wedding celebrations of</p>
+  <p class="blessing reveal d1" data-hi="श्री गणेश जी की कृपा एवं<br/>पूज्य बड़ों के आशीर्वाद से">With the blessings of Lord Ganesha<br/>and our beloved elders</p>
+  <p class="blessing it reveal d2" data-hi="शुभ विवाह समारोह में<br/>आप सपरिवार सादर आमंत्रित हैं">we joyfully request the honour of your presence<br/>at the wedding celebrations of</p>
   <div class="wreath-big reveal d2"><svg viewBox="-100 -100 200 200"><use href="#wreath"/></svg>
     <span class="mix" data-hi="सुमन">Suman</span><small data-hi="संग">with</small><span class="mix" data-hi="गौरव">Gaurav</span></div>
   <div class="reveal d3"><script>document.write(FLOURISH)</script></div>
@@ -407,7 +409,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 <!-- ================= COUNTDOWN ================= -->
 <section id="countdown">
   <span class="kicker reveal" data-hi="शुभ घड़ी तक">until we wed</span>
-  <h2 class="title reveal d1" data-hi="दिन गिन रहे हैं">Counting the days</h2>
+  <h2 class="title reveal d1" data-hi="बस कुछ ही दिन शेष">Counting the days</h2>
   <p class="sub reveal d1" data-hi="सुमन और गौरव के शुभ विवाह तक">to the wedding of Suman &amp; Gaurav</p>
   <div class="count reveal d2">
     <div><b id="cd-d">0</b><small data-hi="दिन">Days</small></div><div><b id="cd-h">0</b><small data-hi="घंटे">Hours</small></div>
@@ -418,7 +420,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <div class="know reveal d1">
     <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h4 data-hi="कब">When</h4><p data-hi="18 – 20 फ़रवरी 2027<br/>विवाह शाम 7 बजे से">18 – 20 Feb 2027<br/>Wedding at 7 pm</p></div>
     <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h4 data-hi="कहाँ">Where</h4><p data-hi="मानसरोवर एवं<br/>लक्ष्मणगढ़">Mansarovar &amp;<br/>Laxmangarh</p></div>
-    <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3l4 3 4-3 4 4-3 3v11H7V10L4 7z"/></svg></div><h4 data-hi="पहनावा">Dress</h4><p data-hi="उत्सवी एवं<br/>पारंपरिक">Festive &amp;<br/>traditional</p></div>
+    <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3l4 3 4-3 4 4-3 3v11H7V10L4 7z"/></svg></div><h4 data-hi="पहनावा">Dress</h4><p data-hi="पारंपरिक एवं<br/>रंग-बिरंगे परिधान">Festive &amp;<br/>traditional</p></div>
   </div>
 </section>
 
@@ -435,10 +437,10 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
     </svg>
     <div class="gate-inner">
       <div class="letter">
-        <h3 data-hi="प्रिय परिवारजन एवं मित्रों,">Dear family &amp; friends,</h3>
-        <p data-hi="दो दिल, दो परिवार और एक सुंदर शुरुआत। इस नए सफ़र की शुरुआत में आपका साथ हमारे लिए सबसे बड़ी ख़ुशी होगी — हँसने, नाचने, आशीर्वाद देने और जश्न मनाने के लिए।">Two hearts, two families and one beautiful beginning. As we step into this new chapter, nothing would make us happier than having you beside us — to laugh, dance, bless and celebrate.</p>
-        <p data-hi="रस्मों के लिए आइए, यादों के लिए रुकिए।">Come for the rituals, stay for the memories.</p>
-        <div class="sign" data-hi="सुमन &amp; गौरव">Suman &amp; Gaurav</div>
+        <h3 data-hi="प्रिय परिजन एवं मित्रगण,">Dear family &amp; friends,</h3>
+        <p data-hi="दो दिल, दो परिवार और एक सुंदर शुरुआत। जीवन के इस नए सफ़र में आपका साथ हमारे लिए सबसे बड़ी ख़ुशी होगी — आइए, साथ मिलकर हँसें, नाचें, आशीर्वाद दें और यह उत्सव मनाएँ।">Two hearts, two families and one beautiful beginning. As we step into this new chapter, nothing would make us happier than having you beside us — to laugh, dance, bless and celebrate.</p>
+        <p data-hi="रस्मों में शामिल होइए, यादें साथ ले जाइए।">Come for the rituals, stay for the memories.</p>
+        <div class="sign" data-hi="सुमन एवं गौरव">Suman &amp; Gaurav</div>
       </div>
       <div class="door l" id="doorL"></div>
       <div class="door r" id="doorR"></div>
@@ -451,16 +453,16 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 <section id="events">
   <span class="kicker reveal" data-hi="शुभ दिन">the auspicious days</span>
   <h2 class="title reveal d1" data-hi="विवाह समारोह">Wedding Celebrations</h2>
-  <p class="sub reveal d1" data-hi="तारीख़ें याद रखें और हर पल में हमारे साथ रहें">Save the dates and join us for every moment</p>
+  <p class="sub reveal d1" data-hi="तिथियाँ याद रखें और हर पल हमारे साथ रहें">Save the dates and join us for every moment</p>
   <div id="eventList"></div>
 </section>
 
 <!-- ================= HASHTAG ================= -->
 <section id="hashtag">
   <div class="reveal"><div class="monogram" style="font-size:80px">S<i>G</i></div></div>
-  <p class="caps" style="margin-top:22px" data-hi="हमारा वेडिंग हैशटैग">Our wedding hashtag</p>
+  <p class="caps" style="margin-top:22px" data-hi="हमारे विवाह का हैशटैग">Our wedding hashtag</p>
   <div class="hashtag reveal d1">#SumanWedsGaurav</div>
-  <p class="sub" data-hi="हमारे साथ ली गई हर फ़ोटो में इसे टैग करें,<br/>ताकि हम सब देख सकें।">Tag every photo you take with us,<br/>so we can see them all.</p>
+  <p class="sub" data-hi="हमारे साथ ली गई हर तस्वीर में यह हैशटैग जोड़ें,<br/>ताकि हम सभी तस्वीरें देख सकें।">Tag every photo you take with us,<br/>so we can see them all.</p>
   <button class="btn-small" id="copyTag" data-hi="❐ हैशटैग कॉपी करें">❐ Copy hashtag</button>
 </section>
 
@@ -468,7 +470,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 <section id="thanks">
   <span class="kicker reveal" data-hi="प्रेम एवं आभार सहित">with love &amp; gratitude</span>
   <h2 class="title reveal d1" data-hi="धन्यवाद">Thank you</h2>
-  <p class="sub reveal d1" data-hi="इस शुभ दिन को आपके साथ मनाने की प्रतीक्षा है।">We can't wait to celebrate this day with you.</p>
+  <p class="sub reveal d1" data-hi="आपके साथ यह शुभ दिन मनाने की हमें बेसब्री से प्रतीक्षा है।">We can't wait to celebrate this day with you.</p>
   <script>document.write(FLOURISH)</script>
   <span class="mix" style="font-size:52px"><span class="dv">सु</span>man</span>
   <span class="hero-amp" data-hi="संग">weds</span>
@@ -476,7 +478,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
   <p class="caps" style="margin-top:26px" data-hi="यह निमंत्रण साझा करें">Share this invitation</p>
   <div class="share">
     <button id="shCopy" data-hi="🔗 लिंक कॉपी करें">🔗 Copy link</button>
-    <a id="shWa" target="_blank" rel="noopener" data-hi="💬 व्हाट्सऐप">💬 WhatsApp</a>
+    <a id="shWa" target="_blank" rel="noopener" data-hi="💬 व्हाट्सएप">💬 WhatsApp</a>
     <button id="shNative" data-hi="↗ साझा करें">↗ Share</button>
   </div>
   <div class="thanks-art">
@@ -486,7 +488,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
     <script>document.write(LOTUS_ROW)</script>
   </div>
 </section>
-<footer data-hi="सुमन &amp; गौरव · 20.02.2027">Suman &amp; Gaurav · 20.02.2027</footer>
+<footer data-hi="सुमन एवं गौरव · 20.02.2027">Suman &amp; Gaurav · 20.02.2027</footer>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -497,11 +499,11 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
    ======================================================= */
 const MAPS = "https://www.google.com/maps/search/?api=1&query=";
 const EVENTS = [
-  { id:"engagement", hi:{name:"कार्निवल एवं सगाई", time:"सुबह 9:00", venue:"ईडन गार्डन एंड रिसॉर्ट", address:"मानसरोवर", attire:"पेस्टल एवं गहरे रंग", desc:"खेल, स्वादिष्ट व्यंजन और मस्ती से भरी सुबह, फिर अंगूठी की रस्म — दो अंगूठियाँ, एक वादा।"},
+  { id:"engagement", hi:{name:"कार्निवल एवं सगाई", time:"सुबह 9:00", venue:"ईडन गार्डन एंड रिसॉर्ट", address:"मानसरोवर", attire:"पेस्टल एवं गहरे रंग", desc:"खेल, स्वादिष्ट व्यंजनों और मस्ती से भरी सुबह, जिसके बाद होगी सगाई की रस्म — दो अंगूठियाँ, एक वादा।"},
     name:"Carnival & Engagement", start:"2027-02-18T09:00", end:"2027-02-18T15:00",
     time:"9:00 am onwards", venue:"Eden Garden & Resort", address:"Mansarovar", mapLink:MAPS+"Eden+Garden+%26+Resort+Mansarovar",
     attire:"Pastel & Dark", desc:"A morning of games, food and fun, followed by the ring ceremony — two rings, one promise." },
-  { id:"haldi", hi:{name:"हल्दी एवं मेहंदी", time:"सुबह 10:15", venue:"शकुंतला वाटिका", address:"लक्ष्मणगढ़", attire:"पीले एवं हरे रंग", desc:"हल्दी, गेंदे के फूल और मेहंदी — रंग, संगीत और हँसी से भरा दिन।"},
+  { id:"haldi", hi:{name:"हल्दी एवं मेहंदी", time:"सुबह 10:15", venue:"शकुंतला वाटिका", address:"लक्ष्मणगढ़", attire:"पीले एवं हरे रंग", desc:"हल्दी, गेंदे के फूल और मेहंदी — रंग, संगीत और हँसी-ख़ुशी से भरा दिन।"},
     name:"Haldi & Mehendi", start:"2027-02-19T10:15", end:"2027-02-19T15:00",
     time:"10:15 am onwards", venue:"Shakuntala Vatika", address:"Laxmangarh", mapLink:MAPS+"Shakuntala+Vatika+Laxmangarh",
     attire:"Shades of yellow & green", desc:"Turmeric, marigolds and mehendi — a day full of colour, music and laughter." },
@@ -509,7 +511,7 @@ const EVENTS = [
     name:"Sangeet", start:"2027-02-19T19:00", end:"2027-02-19T23:30",
     time:"7:00 pm onwards", venue:"Shakuntala Vatika", address:"Laxmangarh", mapLink:MAPS+"Shakuntala+Vatika+Laxmangarh",
     attire:"Glam & sparkle", desc:"A night of music, dance performances and celebration." },
-  { id:"wedding", hi:{name:"शुभ विवाह", time:"शाम 7:00", venue:"शकुंतला वाटिका", address:"लक्ष्मणगढ़", attire:"पारंपरिक भारतीय", desc:"बारात, वरमाला और तारों की छाँव में फेरे, उसके बाद प्रीतिभोज।"},
+  { id:"wedding", hi:{name:"शुभ विवाह", time:"शाम 7:00", venue:"शकुंतला वाटिका", address:"लक्ष्मणगढ़", attire:"पारंपरिक भारतीय परिधान", desc:"बारात, वरमाला और तारों की छाँव में सात फेरे, तत्पश्चात् प्रीतिभोज।"},
     name:"The Wedding", start:"2027-02-20T19:00", end:"2027-02-21T01:00",
     time:"7:00 pm onwards", venue:"Shakuntala Vatika", address:"Laxmangarh", mapLink:MAPS+"Shakuntala+Vatika+Laxmangarh",
     attire:"Traditional Indian", desc:"Baraat, varmala and pheras under the stars, followed by dinner." },
@@ -610,7 +612,7 @@ function renderEvents(){
     <div class="venue">${L.venue}${L.address?`<small>${L.address}</small>`:""}</div>
     <div class="attire">${hi?"पहनावा":"Attire"} · <b>${L.attire}</b></div>
     <p class="desc">${L.desc}</p>
-    <div class="actions">${ev.mapLink?`<a class="solid" href="${ev.mapLink}" target="_blank" rel="noopener">${hi?"स्थान देखें →":"View location →"}</a>`:""}<a href="${calLink(ev)}" target="_blank" rel="noopener">＋ ${hi?"कैलेंडर":"Calendar"}</a></div>
+    <div class="actions">${ev.mapLink?`<a class="solid" href="${ev.mapLink}" target="_blank" rel="noopener">${hi?"स्थान देखें →":"View location →"}</a>`:""}<a href="${calLink(ev)}" target="_blank" rel="noopener">＋ ${hi?"कैलेंडर में जोड़ें":"Calendar"}</a></div>
     ${LOTUS_ROW}
   </article>`}).join("");
   if(!evRendered){document.querySelectorAll("#eventList .reveal").forEach(el=>io.observe(el));evRendered=true}
