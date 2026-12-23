@@ -60,6 +60,7 @@ h2.title{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:38
 /* names */
 .mix{font-family:var(--serif);font-weight:700;color:var(--brown);line-height:.95;display:block}
 .mix .dv{font-family:var(--cal);font-weight:400;font-size:1.12em;margin-right:-.02em}
+.logo{display:inline-block;width:auto;max-width:100%;position:relative}
 .monogram{position:relative;display:inline-block;font-family:var(--serif);font-weight:600;color:var(--wine);font-size:110px;line-height:1;letter-spacing:-.18em;padding-right:.18em}
 .monogram i{font-style:italic;font-weight:500}
 .monogram::after{content:"";position:absolute;left:8%;right:-6%;bottom:16%;height:2px;background:var(--wine);transform:rotate(-8deg);border-radius:2px}
@@ -392,7 +393,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
         </svg>
         <div class="shine"></div>
       </div>
-      <div class="face back"><div class="monogram">S<i>G</i></div></div>
+      <div class="face back"><img class="logo" src="logo-sg.png" alt="SG" style="height:62%"/></div>
     </div>
   </div>
   <div class="tap-hint" data-hi="निमंत्रण खोलने के लिए टैप करें">Tap to open your invitation</div>
@@ -439,7 +440,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 <!-- ================= INVITATION ================= -->
 <section id="invite">
   <script>document.write(PALACE("40px"))</script>
-  <div class="reveal" style="position:relative"><div class="monogram">S<i>G</i></div></div>
+  <div class="reveal" style="position:relative"><img class="logo" src="logo-sg.png" alt="Suman &amp; Gaurav" style="height:170px"/></div>
   <div class="reveal d1" style="margin-top:16px"><script>document.write(GANESH_CAL())</script></div>
   <p class="blessing reveal d1" data-hi="श्री गणेश जी की कृपा एवं<br/>पूज्य बड़ों के आशीर्वाद से">With the blessings of Lord Ganesha<br/>and our beloved elders</p>
   <p class="blessing it reveal d2" data-hi="शुभ विवाह समारोह में<br/>आप सपरिवार सादर आमंत्रित हैं">we joyfully request the honour of your presence<br/>at the wedding celebrations of</p>
@@ -536,7 +537,7 @@ const PALACE=(top)=>`<svg class="palace-bg" style="top:${top}" viewBox="0 0 400 
 
 <!-- ================= HASHTAG ================= -->
 <section id="hashtag">
-  <div class="reveal"><div class="monogram" style="font-size:80px">S<i>G</i></div></div>
+  <div class="reveal"><img class="logo" src="logo-sg.png" alt="Suman &amp; Gaurav" style="height:130px"/></div>
   <p class="caps" style="margin-top:22px" data-hi="हमारे विवाह का हैशटैग">Our wedding hashtag</p>
   <div class="hashtag reveal d1">#SumanWedsGaurav</div>
   <p class="sub" data-hi="हमारे साथ ली गई हर तस्वीर में यह हैशटैग जोड़ें,<br/>ताकि हम सभी तस्वीरें देख सकें।">Tag every photo you take with us,<br/>so we can see them all.</p>
